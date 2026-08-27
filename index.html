@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Presenze Parlamento - MVP Senato</title>
+    <meta
+      name="description"
+      content="Dashboard civica sperimentale sulle presenze alle votazioni del Senato, basata su dati istituzionali aperti."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MVP dati istituzionali</p>
+        <h1>Presenze Parlamento</h1>
+      </div>
+      <nav aria-label="Sezioni">
+        <a href="#classifica">Classifica</a>
+        <a href="#votazioni">Votazioni</a>
+        <a href="#metodo">Metodo</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="summary" aria-label="Sintesi">
+        <div class="summary-copy">
+          <h2>Senato, XIX legislatura</h2>
+          <p>
+            Prima dashboard sperimentale: presenza calcolata sulle votazioni recenti con dettaglio individuale
+            disponibile nei dati aperti del Senato.
+          </p>
+        </div>
+        <dl class="kpis">
+          <div>
+            <dt>Votazioni considerate</dt>
+            <dd id="kpi-votes">-</dd>
+          </div>
+          <div>
+            <dt>Periodo</dt>
+            <dd id="kpi-period">-</dd>
+          </div>
+          <div>
+            <dt>Senatori</dt>
+            <dd id="kpi-senators">-</dd>
+          </div>
+          <div>
+            <dt>Fonte</dt>
+            <dd>Senato Open Data</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="toolbar" aria-label="Strumenti classifica">
+        <label>
+          Cerca
+          <input id="search" type="search" placeholder="Nome o cognome" autocomplete="off" />
+        </label>
+        <label>
+          Vista
+          <select id="view-mode">
+            <option value="all">Tutti</option>
+            <option value="top">Piu presenti</option>
+            <option value="bottom">Meno presenti</option>
+          </select>
+        </label>
+        <button id="reset" type="button">Reset</button>
+      </section>
+
+      <section id="classifica" class="panel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Indicatore principale</p>
+            <h2>Classifica presenza</h2>
+          </div>
+          <p id="ranking-count" class="muted"></p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Senatore</th>
+                <th scope="col">Presenza</th>
+                <th scope="col">Presenze</th>
+                <th scope="col">Assenze non classificate</th>
+                <th scope="col">Voti</th>
+              </tr>
+            </thead>
+            <tbody id="ranking-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="split">
+        <section class="panel" aria-labelledby="distribution-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Distribuzione</p>
+              <h2 id="distribution-title">Fasce di presenza</h2>
+            </div>
+          </div>
+          <div id="bands" class="bands"></div>
+        </section>
+
+        <section id="votazioni" class="panel" aria-labelledby="votes-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Campione dati</p>
+              <h2 id="votes-title">Ultime votazioni usate</h2>
+            </div>
+          </div>
+          <ol id="vote-list" class="vote-list"></ol>
+        </section>
+      </section>
+
+      <section id="metodo" class="method">
+        <div>
+          <p class="eyebrow">Metodo e limiti</p>
+          <h2>Prudente per scelta</h2>
+        </div>
+        <p id="method-note"></p>
+        <p>
+          Le votazioni senza dettagli individuali rilevati vengono escluse dalla percentuale. Le assenze non
+          classificate non vanno lette automaticamente come assenze ingiustificate.
+        </p>
+        <p>
+          Dati generati da <a href="https://dati.senato.it/sparql">dati.senato.it/sparql</a>.
+          Ultimo aggiornamento locale: <span id="generated-at">-</span>.
+        </p>
+      </section>
+    </main>
+
+    <script src="./data/senato-presenze.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
