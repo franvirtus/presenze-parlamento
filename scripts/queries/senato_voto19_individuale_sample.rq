@@ -1,0 +1,17 @@
+PREFIX osr: <http://dati.senato.it/osr/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?votazione ?data ?predicate ?senatore ?nome ?cognome
+WHERE {
+  ?votazione a osr:Votazione ;
+    osr:seduta ?seduta ;
+    ?predicate ?senatore .
+  ?seduta osr:legislatura 19 ;
+    osr:dataSeduta ?data .
+  ?senatore a osr:Senatore ;
+    foaf:firstName ?nome ;
+    foaf:lastName ?cognome .
+  FILTER(?predicate IN (osr:favorevole, osr:contrario, osr:astenuto, osr:assente, osr:congedo, osr:missione))
+}
+ORDER BY DESC(?data) ?votazione ?cognome ?nome
+LIMIT 200

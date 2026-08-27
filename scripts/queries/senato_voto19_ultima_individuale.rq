@@ -1,0 +1,12 @@
+PREFIX osr: <http://dati.senato.it/osr/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+SELECT ?predicate ?senatore ?nome ?cognome
+WHERE {
+  <http://dati.senato.it/votazione/19-447-1> ?predicate ?senatore .
+  ?senatore a osr:Senatore ;
+    foaf:firstName ?nome ;
+    foaf:lastName ?cognome .
+  FILTER(?predicate IN (osr:favorevole, osr:contrario, osr:astenuto))
+}
+ORDER BY ?predicate ?cognome ?nome

@@ -1,0 +1,19 @@
+PREFIX osr: <http://dati.senato.it/osr/>
+
+SELECT ?votazione ?data ?numeroSeduta ?label ?tipo ?favorevoli ?contrari ?astenuti ?presenti ?congedoMissione
+WHERE {
+  ?votazione a osr:Votazione ;
+    osr:seduta ?seduta .
+  ?seduta osr:legislatura 19 ;
+    osr:dataSeduta ?data ;
+    osr:numeroSeduta ?numeroSeduta .
+  OPTIONAL { ?votazione <http://www.w3.org/2000/01/rdf-schema#label> ?label . }
+  OPTIONAL { ?votazione osr:tipoVotazione ?tipo . }
+  OPTIONAL { ?votazione osr:favorevoli ?favorevoli . }
+  OPTIONAL { ?votazione osr:contrari ?contrari . }
+  OPTIONAL { ?votazione osr:astenuti ?astenuti . }
+  OPTIONAL { ?votazione osr:presenti ?presenti . }
+  OPTIONAL { ?votazione osr:congedoMissione ?congedoMissione . }
+}
+ORDER BY DESC(?data) ?votazione
+LIMIT 20

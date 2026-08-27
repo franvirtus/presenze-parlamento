@@ -1,0 +1,9 @@
+PREFIX osr: <http://dati.senato.it/osr/>
+
+SELECT DISTINCT ?predicate
+WHERE {
+  ?votazione a osr:Votazione .
+  ?votazione ?predicate ?object .
+}
+ORDER BY ?predicate
+LIMIT 200

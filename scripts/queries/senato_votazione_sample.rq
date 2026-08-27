@@ -1,0 +1,8 @@
+PREFIX osr: <http://dati.senato.it/osr/>
+
+SELECT ?votazione ?predicate ?object
+WHERE {
+  ?votazione a osr:Votazione .
+  ?votazione ?predicate ?object .
+}
+LIMIT 100
